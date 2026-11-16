@@ -1,5 +1,6 @@
 'use strict';
 const presets = {
+  'Soil mineralogy': [["xrd-bulk","xrd-clay-mount","xrd-clay-treatment","xrd-rietveld","sem-eds-minerals"], 'Use bulk powder XRD for crystalline phases and a separate oriented clay treatment series for clay identification. Open the XRD peak matcher below to screen possible phases.'],
   'Pesticide residues': [["pesticides-organochlorine","pesticides-organophosphorus","pesticides-acid-herbicides","pesticides-soil-multiresidue","pesticides-drinking-gcms","pesticides-glyphosate","pesticides-paraquat-diquat","pesticides-filtered-water","pesticides-wastewater"], "Choose by sample type, target compound and required reporting limit before collection. Check containers, preservation and holding times in the cited method. Report water in µg/L and state the mass basis for soil results, typically µg/kg dry soil. For compliance work, verify acceptance with the applicable authority."],
   'Plant antioxidant enzymes': [['plant-cat','plant-apx','plant-sod','plant-protein'], 'Use matched tissue, extraction conditions and normalization across treatments. Check the definition of an activity unit for each assay.'],
   'Ambient air monitoring': [['air-pm25','air-no2','air-vocs'], 'Specify pollutants, averaging periods and the intended monitoring program before selecting the sampler or analyzer.'],

@@ -1,0 +1,33 @@
+.xrd-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+  gap: 12px;
+}
+.xrd-fields label, .xrd-input {
+  display: grid;
+  gap: 6px;
+  margin-block: 6px;
+  font-size: .84rem;
+  font-weight: 700;
+  min-width: 0;
+}
+.xrd-fields select, .xrd-fields input, .xrd-input textarea, .xrd-input input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #a5b4ad;
+  border-radius: 6px;
+  font: inherit;
+  color: inherit;
+  background: #fff;
+}
+.xrd-input textarea { resize: vertical; font-family: monospace; }
+.xrd-library { margin-top: 14px; padding: 10px 12px; border: 1px solid #cbd7d1; border-radius: 8px; }
+.xrd-library summary { cursor: pointer; font-weight: 700; }
+.xrd-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.xrd-table { overflow-x: auto; }
+.xrd-table table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: .84rem; }
+.xrd-table th, .xrd-table td { border-bottom: 1px solid #cbd7d1; padding: 8px; text-align: left; vertical-align: top; }
+.xrd-table th { background: #eef3f0; }
+.xrd-table td:last-child { overflow-wrap: anywhere; }
+#xrd-status:empty { display: none; }

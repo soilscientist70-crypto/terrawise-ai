@@ -6,10 +6,12 @@
 <meta name="description" content="A searchable reference to analytical methods for soil, plant tissue, plant biochemistry, water, and air.">
 <title>Soil Laboratory Manual | TerraWise</title>
 <link rel="stylesheet" href="styles.css">
-<script src="methods.js?v=pesticides-20261111" defer></script>
-<script src="manual.js?v=pesticides-20261111" defer></script>
+<script src="methods.js?v=mineralogy-20261116" defer></script>
+<script src="manual.js?v=mineralogy-20261116" defer></script>
 <script src="calculators.js?v=lab-tools-20261111" defer></script>
 <script src="calibration.js?v=2" defer></script>
+<link rel="stylesheet" href="mineralogy.css?v=1">
+<script src="mineralogy.js?v=1" defer></script>
 <style>
 .protocol{margin:10px 0;padding:10px 12px;background:#eef4ea;border-left:3px solid #739982;border-radius:5px}
 .protocol h4{margin:0 0 5px;font-size:.83rem}.protocol ol{margin:0;padding-left:18px;color:var(--muted);font-size:.82rem;line-height:1.45}.protocol li+li{margin-top:4px}
@@ -38,8 +40,8 @@
     <p class="eyebrow" style="margin-top:6px">Project concept by Dr. Muhammad Farooq Qayyum</p>
     <h1>Soil Laboratory<br>Manual</h1>
     <p>Find and compare analytical methods for soil, plant tissue, plant biochemistry, water, and air. Build a test plan, check laboratory safety, and calculate solution or sample concentrations.</p>
-    <div class="hero-stats"><span><b id="total">73</b> methods</span><span><b>7</b> categories</span></div>
-    <div class="lab-jumps"><a href="assaydesk.html">Open AssayDesk ↗</a><a href="#library-title">Browse methods ↓</a><a href="#calculators">Calculators ↓</a><a href="#calibration-curve">Calibration curve ↓</a><a href="#lab-safety">Laboratory safety ↓</a></div>
+    <div class="hero-stats"><span><b id="total">78</b> methods</span><span><b>8</b> categories</span></div>
+    <div class="lab-jumps"><a href="assaydesk.html">Open AssayDesk ↗</a><a href="#library-title">Browse methods ↓</a><a href="#calculators">Calculators ↓</a><a href="#calibration-curve">Calibration curve ↓</a><a href="#mineralogy">XRD peak matcher ↓</a><a href="#lab-safety">Laboratory safety ↓</a></div>
   </section>
   <div class="layout">
     <aside class="sidebar">
@@ -138,6 +140,34 @@
     <div class="curve-actions"><button id="curve-add-samples" type="button">+ Add sample</button><button id="curve-download" type="button" disabled>Download results CSV ↓</button></div>
     <p>Use the cumulative dilution factor after sample preparation. Review any out-of-range or negative estimate before reporting. Apply your method’s calibration acceptance and reporting rules. For solids, use the solid-sample calculator to convert a solution concentration to mg/kg using extract volume and dry mass. <a href="https://itl.nist.gov/div898/handbook/mpc/section3/mpc366.htm">NIST reference for inverse calibration ↗</a></p>
   </section>
+  <section class="references" id="mineralogy" aria-labelledby="mineralogy-title">
+    <h2 id="mineralogy-title">XRD peak matcher</h2>
+    <p>Compare picked peaks from a soil diffraction scan with published peak positions for nine minerals or add reference peaks from your own library. Matching uses the angular tolerance you set and runs in your browser.</p>
+    <p>For bulk powder, use the scan’s wavelength and enter peak positions as degrees 2θ or d-spacing (Å). Enter one peak per line, or upload a one-column CSV with an optional <code>two_theta</code> or <code>d_angstrom</code> header. Use picked peaks from your instrument software.</p>
+    <div class="xrd-fields">
+      <label>Sample peak units<select id="xrd-units"><option value="two_theta">Degrees 2θ</option><option value="d_angstrom">d-spacing (Å)</option></select></label>
+      <label>Wavelength (Å)<input id="xrd-wavelength" type="number" min="0.01" max="20" step="any" value="1.5406"></label>
+      <label>Peak tolerance (°2θ)<input id="xrd-tolerance" type="number" min="0.01" max="0.50" step="any" value="0.20"></label>
+      <label>Sample peak CSV<input id="xrd-sample-file" type="file" accept=".csv,.txt,text/csv,text/plain"></label>
+    </div>
+    <label class="xrd-input">Sample peaks<textarea id="xrd-peaks" rows="5" spellcheck="false" placeholder="20.84&#10;26.67&#10;29.36"></textarea></label>
+    <details class="xrd-library">
+      <summary>Reference libraries and custom CSV</summary>
+      <p>The starter library uses selected diffraction spacings from <a href="https://pubs.usgs.gov/of/1981/0953a/report.pdf" target="_blank" rel="noopener">USGS Table 10, p. 42</a>. Browse measured patterns in <a href="https://www.rruff.net/" target="_blank" rel="noopener">RRUFF</a> or find structures in the <a href="https://cod.psdi.ac.uk/" target="_blank" rel="noopener">Crystallography Open Database</a>. COD structure files need a simulated powder pattern before use here.</p>
+      <p>To search more phases or use your lab library, prepare a CSV with <code>mineral,d_angstrom,source</code>, one reflection per row. Put a record ID, URL or citation in <code>source</code>. Matching uses the starter library and the most recently imported file for this session.</p>
+      <label class="xrd-input">Reference peak CSV<input id="xrd-ref-file" type="file" accept=".csv,.txt,text/csv,text/plain"></label>
+      <button id="xrd-clear-library" type="button" hidden>Remove imported references</button>
+      <p id="xrd-library-status" role="status">9 starter reference patterns.</p>
+    </details>
+    <div class="controls xrd-actions">
+      <button class="action" id="xrd-run" type="button">Match peaks</button>
+      <button id="xrd-example" type="button">Load synthetic example</button>
+    </div>
+    <p id="xrd-status" role="status"></p>
+    <div id="xrd-results"></div>
+    <p>Candidate ranking reflects how many selected reference peaks matched. Overlapping minerals can share a sample peak. Missing peaks may be outside the scan range, masked or weak. Confirm assignments against the full diffractogram and use paired air-dried, glycolated and heated scans for clay minerals. Matches do not estimate mineral percentages.</p>
+  </section>
+
   <section class="references" id="lab-safety" aria-labelledby="safety-title">
     <h2 id="safety-title">Laboratory safety protocol</h2>
     <p>Use this checklist with your laboratory’s approved procedures, safety data sheets (SDS), and local emergency plan.</p>
