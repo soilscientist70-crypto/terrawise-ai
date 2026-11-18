@@ -1,5 +1,6 @@
 'use strict';
 const presets = {
+  'Fertilizer quality': [["fert-sampling","fert-total-n","fert-ammonium-n","fert-nitrate-n","fert-urea-n","fert-total-p","fert-water-p","fert-citrate-p","fert-total-k","fert-water-k","fert-moisture","fert-granularity","fert-biuret"], 'Start with representative sampling and identify the nutrient fraction. Record whether results are elemental or oxide equivalents and whether percentages are as received or on a dry basis. Open the fertilizer guide for calculators and worksheets.'],
   'Soil mineralogy': [["xrd-bulk","xrd-clay-mount","xrd-clay-treatment","xrd-rietveld","sem-eds-minerals"], 'Use bulk powder XRD for crystalline phases and a separate oriented clay treatment series for clay identification. Open the XRD peak matcher below to screen possible phases.'],
   'Pesticide residues': [["pesticides-organochlorine","pesticides-organophosphorus","pesticides-acid-herbicides","pesticides-soil-multiresidue","pesticides-drinking-gcms","pesticides-glyphosate","pesticides-paraquat-diquat","pesticides-filtered-water","pesticides-wastewater"], "Choose by sample type, target compound and required reporting limit before collection. Check containers, preservation and holding times in the cited method. Report water in µg/L and state the mass basis for soil results, typically µg/kg dry soil. For compliance work, verify acceptance with the applicable authority."],
   'Plant antioxidant enzymes': [['plant-cat','plant-apx','plant-sod','plant-protein'], 'Use matched tissue, extraction conditions and normalization across treatments. Check the definition of an activity unit for each assay.'],
@@ -47,7 +48,7 @@ function card(e) {
     <details ${open.has(e.id)?'open':''}><summary>Specimen, reporting &amp; quality checks</summary>
     <dl>${rows.map(([label,value])=>`<dt>${escape(label)}</dt><dd>${escape(value)}</dd>`).join('')}</dl></details>
     <a class="citation" href="${escape(url)}" target="_blank" rel="noopener">${escape(publisher)} ↗</a>
-    <span class="access">${escape(access)}</span></article>`;
+    <span class="access">${escape(access)}</span><a class="citation" href="methods/${e.id}.html">Open method page ↗</a></article>`;
 }
 function render() {
   const visible = getVisible();
